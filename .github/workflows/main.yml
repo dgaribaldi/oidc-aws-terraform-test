@@ -1,0 +1,48 @@
+permissions:
+  id-token: write
+  contents: read
+
+name: Terraform Apply
+# Only run this workflow on commits to the main branch
+on:
+  push:
+    branches:
+      - 'main'
+
+jobs:
+  TerraformApply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Authenticate to AWS using OIDC
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          # Specify the IAM role to use here
+          role-to-assume: arn:aws:iam::468375342209:role/github-oidc-aws-terraform-test
+          aws-region: us-east-2
+
+      # Run Terraform using HashiCorp's setup-terraform Action
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.1.0
+          terraform_wrapper: false
+
+      # Preflight wraps the code under test (the repository root) as a module
+      - name: Terraform init, apply and destroy
+        working-directory: preflight
+        env:
+          # Allow the repo and branch this workflow is running from
+          TF_VAR_preflight_allowed_repos_branches: |
+            [
+              {
+                org    = "${{ github.repository_owner }}"
+                repo   = "${{ github.event.repository.name }}"
+                branch = "${{ github.ref_name }}"
+              }
+            ]
+          TF_VAR_preflight_username: test_user
+        run: |
+          terraform init
+          terraform apply -auto-approve
+          terraform destroy -auto-approve
