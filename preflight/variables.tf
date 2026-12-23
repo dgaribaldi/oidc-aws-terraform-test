@@ -8,6 +8,6 @@ variable "preflight_allowed_repos_branches" {
 }
 
 variable "preflight_username" {
-  description = "Create IAM users with this user name in preflight testing"
+  description = "Create an IAM user with this user name in preflight testing"
   type        = string
 }
