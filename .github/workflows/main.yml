@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
 
       # Authenticate to AWS using OIDC
       - uses: aws-actions/configure-aws-credentials@v4
