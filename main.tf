@@ -25,6 +25,8 @@ resource "aws_iam_role" "instance" {
     var.assume_role_policy,
     data.aws_iam_policy_document.ec2_assume_role.json,
   )
+  # Caps what the role can do, regardless of the policies attached to it
+  permissions_boundary = var.permissions_boundary
 }
 
 # AWS Admin policy

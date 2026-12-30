@@ -20,7 +20,8 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           # This role must allow sts:AssumeRoleWithWebIdentity
-          role-to-assume: arn:aws:iam::468375342209:role/github-oidc-aws-terraform-test
+          # (Note: The account ID is currently set up as a Github secret for demonstration purposes)
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/oidc-aws-terraform-test-preflight
           aws-region: us-east-2
 
       - uses: hashicorp/setup-terraform@v3

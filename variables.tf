@@ -9,3 +9,9 @@ variable "assume_role_policy" {
   type        = string
   default     = null
 }
+
+variable "permissions_boundary" {
+  description = "ARN of the policy to use as the IAM role's permissions boundary. Defaults to no boundary."
+  type        = string
+  default     = null
+}
